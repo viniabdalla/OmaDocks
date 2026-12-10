@@ -737,6 +737,10 @@ Item {
     root.settings = Object.assign({}, root.settings, { showInFullscreen: !!value })
     root.persist()
   }
+  function setShowToolbar(value) {
+    root.settings = Object.assign({}, root.settings, { showToolbar: !!value })
+    root.persist()
+  }
   function setBarFavorites(value) {
     root.settings = Object.assign({}, root.settings, { barFavorites: !!value })
     root.persist()

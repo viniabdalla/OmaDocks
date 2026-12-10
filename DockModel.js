@@ -48,6 +48,7 @@ function defaultSettings() {
     // Irrelevant (and ignored) in always-visible mode, which is already
     // permanently shown regardless of what's open.
     barFavorites: false,
+    showToolbar: true,
     showWhenEmpty: true
   }
 }
@@ -188,6 +189,7 @@ function normalizeSettings(raw) {
     borderWidth: clampBorderWidth(s.borderWidth === undefined ? d.borderWidth : s.borderWidth),
     showInFullscreen: s.showInFullscreen === undefined ? d.showInFullscreen : !!s.showInFullscreen,
     barFavorites: s.barFavorites === true,
+    showToolbar: s.showToolbar !== false,
     showWhenEmpty: s.showWhenEmpty === undefined ? d.showWhenEmpty : !!s.showWhenEmpty
   }
 }

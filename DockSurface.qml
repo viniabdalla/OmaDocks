@@ -281,7 +281,6 @@ Item {
     settingsPopup.borderEnabled = surface.settings.borderEnabled
     settingsPopup.borderWidth = surface.settings.borderWidth
     settingsPopup.showInFullscreen = surface.settings.showInFullscreen
-    settingsPopup.barFavorites = surface.settings.barFavorites
     settingsPopup.showWhenEmpty = surface.settings.showWhenEmpty
     settingsPopup.monitorOptions = controller.monitorOptions
     settingsPopup.dockPosition = surface.position
@@ -963,7 +962,10 @@ Item {
     onBorderEnabledPicked: function(v) { controller.setBorderEnabled(v); settingsPopup.borderEnabled = v }
     onBorderWidthPicked: function(v) { controller.setBorderWidth(v); settingsPopup.borderWidth = v }
     onShowInFullscreenPicked: function(v) { controller.setShowInFullscreen(v); settingsPopup.showInFullscreen = v }
-    onBarFavoritesPicked: function(v) { controller.setBarFavorites(v); settingsPopup.barFavorites = v }
+    barFavorites: surface.settings.barFavorites
+    showToolbar: surface.settings.showToolbar
+    onBarFavoritesPicked: function(v) { controller.setBarFavorites(v) }
+    onShowToolbarPicked: function(v) { controller.setShowToolbar(v) }
     onShowWhenEmptyPicked: function(v) { controller.setShowWhenEmpty(v); settingsPopup.showWhenEmpty = v }
     onDismissed: if (surface.openPopupKind === "settings") surface.closePopups()
   }

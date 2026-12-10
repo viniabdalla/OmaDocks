@@ -85,3 +85,16 @@ test('Toolbar reordering preserves every shortcut and other groups across save/l
  assert.deepEqual(Array.from(saved.pinned),['main']);
  assert.deepEqual(Array.from(saved.barPinned),['favorite']);
 });
+
+test('hiding Toolbar preserves both selections and the independent favorites setting', () => {
+  const state = m.parseState(JSON.stringify({
+    toolbarPinned: ['chromium'], barPinned: ['terminal'], settings: {barFavorites: true}
+  }));
+  assert.equal(state.settings.showToolbar, true);
+  state.settings.showToolbar = false;
+  const restored = m.parseState(m.serializeState(state));
+  assert.equal(restored.settings.showToolbar, false);
+  assert.equal(restored.settings.barFavorites, true);
+  assert.deepEqual(Array.from(restored.toolbarPinned), ['chromium']);
+  assert.deepEqual(Array.from(restored.barPinned), ['terminal']);
+});

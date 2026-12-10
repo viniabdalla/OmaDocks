@@ -11,11 +11,13 @@ BarWidget {
   moduleName: "io.github.viniabdalla.omadocks.toolbar"
   property var dockState: DockModel.defaultState()
   readonly property var shortcuts: {
+    if (!dockState.settings.showToolbar) return []
     var applications = DesktopEntries.applications.values
     return dockState.toolbarPinned.map(function(id) { return apps.entryFor(id) }).filter(function(entry) { return !!entry })
   }
   readonly property real slotSize: Style.space(30)
   readonly property real padding: Style.space(4)
+  visible: shortcuts.length > 0
   implicitWidth: shortcuts.length ? (vertical ? barSize : shortcuts.length * slotSize + padding * 2) : 0
   implicitHeight: shortcuts.length ? (vertical ? shortcuts.length * slotSize + padding * 2 : barSize) : 0
 

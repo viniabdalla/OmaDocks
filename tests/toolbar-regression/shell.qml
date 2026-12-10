@@ -68,6 +68,26 @@ ShellRoot {
       id: finishTimer; interval:400
       onTriggered: {
         root.check(toolbar.shortcuts.length===3,"file watcher did not restore Toolbar")
+        var next = JSON.parse(state.text())
+        next.settings = {showToolbar: false}
+        state.setText(JSON.stringify(next))
+        hiddenCheck.start()
+      }
+    }
+    Timer {
+      id: hiddenCheck; interval:400
+      onTriggered: {
+        root.check(toolbar.width === 0 && vertical.height === 0, "disabled Toolbar must take no space")
+        var next = JSON.parse(state.text())
+        next.settings.showToolbar = true
+        state.setText(JSON.stringify(next))
+        restoredCheck.start()
+      }
+    }
+    Timer {
+      id: restoredCheck; interval:400
+      onTriggered: {
+        root.check(toolbar.shortcuts.length === 3 && vertical.height > 0, "enabling Toolbar must restore its shortcuts")
         root.finish()
       }
     }

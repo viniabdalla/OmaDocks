@@ -78,6 +78,7 @@ KeyboardPanel {
   property real borderWidth: 1
   property bool showInFullscreen: false
   property bool barFavorites: false
+  property bool showToolbar: true
   property bool showWhenEmpty: false
   // [{value, label}], the currently connected screens plus "all".
   property var monitorOptions: []
@@ -103,6 +104,7 @@ KeyboardPanel {
   signal borderWidthPicked(real value)
   signal showInFullscreenPicked(bool value)
   signal barFavoritesPicked(bool value)
+  signal showToolbarPicked(bool value)
   signal showWhenEmptyPicked(bool value)
   signal toolbarAppPicked(string id)
   signal barAppPicked(string id)
@@ -290,6 +292,19 @@ KeyboardPanel {
     }
   }
 
+  component BarVisibilityRow: Toggle {
+    required property bool toolbar
+    Layout.fillWidth: true
+    implicitHeight: Style.space(36)
+    titleSize: Style.font.bodySmall
+    label: toolbar ? "Show Toolbar" : "Show bar favorites"
+    checked: toolbar ? popup.showToolbar : popup.barFavorites
+    onClicked: {
+      if (toolbar) popup.showToolbarPicked(!checked)
+      else popup.barFavoritesPicked(!checked)
+    }
+  }
+
   component ModeButton: Rectangle {
     id: modeBtn
     property string value: ""
@@ -394,11 +409,8 @@ KeyboardPanel {
           spacing: Style.space(10)
 
           GroupHeader { text: "Placement" }
-          SectionLabel { text: "Show favorites in the bar" }
-          RowLayout {
-            ModeButton { value: "off"; label: "Off"; selected: !popup.barFavorites; onPicked: popup.barFavoritesPicked(false) }
-            ModeButton { value: "on"; label: "On"; selected: popup.barFavorites; onPicked: popup.barFavoritesPicked(true) }
-          }
+          BarVisibilityRow { objectName: "settingsFavoritesVisibility"; toolbar: false }
+          BarVisibilityRow { objectName: "settingsToolbarVisibility"; toolbar: true }
 
           Button {
             objectName: "chooseBarFavorites"
@@ -728,6 +740,12 @@ KeyboardPanel {
         // of stopping at a fixed size partway down the box.
         anchors.bottom: parent.bottom
         spacing: Style.space(8)
+
+        BarVisibilityRow {
+          objectName: "tabVisibility"
+          visible: popup.activeTab === 3 || popup.activeTab === 4
+          toolbar: popup.activeTab === 4
+        }
 
         TextField {
           id: appSearchField

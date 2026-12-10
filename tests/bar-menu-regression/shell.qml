@@ -21,6 +21,8 @@ ShellRoot {
   Dock.SettingsPopup {
     id: settings
     allEntries: [{id:"Oracle", name:"Oracle", pinned:false, barPinned:true, iconSource:""}]
+    onBarFavoritesPicked: function(value) { barFavorites = value }
+    onShowToolbarPicked: function(value) { showToolbar = value }
     onAppPicked: root.dockChanges++
     onBarAppPicked: root.barChanges++
     onToolbarAppPicked: root.toolbarChanges++
@@ -43,6 +45,20 @@ ShellRoot {
       var button=root.find(settings.contentItem,"chooseBarFavorites")
       root.check(!!button,"favorites chooser missing from existing configuration menu")
       if(button) { settings.activeTab=0; button.clicked(); root.check(settings.activeTab===3,"settings button did not open bar selection") }
+      var favoritesVisibility = root.find(settings.contentItem, "settingsFavoritesVisibility")
+      var toolbarVisibility = root.find(settings.contentItem, "settingsToolbarVisibility")
+      var tabVisibility = root.find(settings.contentItem, "tabVisibility")
+      settings.activeTab = 0
+      favoritesVisibility.clicked()
+      toolbarVisibility.clicked()
+      settings.activeTab = 3
+      root.check(tabVisibility.checked, "favorites tab must reflect main settings")
+      tabVisibility.clicked()
+      settings.activeTab = 4
+      root.check(!tabVisibility.checked, "Toolbar tab must reflect main settings")
+      tabVisibility.clicked()
+      settings.activeTab = 0
+      root.check(!favoritesVisibility.checked && toolbarVisibility.checked, "tab switches must update main settings independently")
       var action=root.find(menu.contentItem,"barFavoriteAction")
       root.check(!!action,"context action missing")
       if(action) {
